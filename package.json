@@ -1,10 +1,20 @@
 {
   "name": "@hydrafetch/client-sdk",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Browser-safe logo URLs from a Hydrafetch publishable key. Zero dependencies, under a kilobyte.",
-  "keywords": ["hydrafetch", "logo", "favicon", "brand", "company-logo", "browser"],
+  "keywords": [
+    "hydrafetch",
+    "logo",
+    "favicon",
+    "brand",
+    "company-logo",
+    "browser"
+  ],
   "homepage": "https://hydrafetch.com",
-  "repository": { "type": "git", "url": "git+https://github.com/Hydrafetch/client-sdk.git" },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Hydrafetch/client-sdk.git"
+  },
   "bugs": "https://github.com/Hydrafetch/client-sdk/issues",
   "license": "MIT",
   "type": "module",
@@ -19,7 +29,11 @@
       "require": "./dist/index.cjs"
     }
   },
-  "files": ["dist", "README.md", "LICENSE"],
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
   "scripts": {
     "build": "tsup src/index.ts --format esm,cjs --dts --clean --minify",
     "test": "vitest run",
@@ -32,5 +46,7 @@
     "typescript": "^5.9.2",
     "vitest": "^3.2.4"
   },
-  "publishConfig": { "access": "public" }
+  "publishConfig": {
+    "access": "public"
+  }
 }

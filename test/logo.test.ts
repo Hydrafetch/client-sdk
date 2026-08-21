@@ -18,7 +18,7 @@ describe('toDomain', () => {
 describe('logoUrl', () => {
   it('puts the key in the token parameter, which is what the API reads', () => {
     expect(logoUrl('stripe.com', KEY)).toBe(
-      'https://api.hydrafetch.com/v1/web/logo/stripe.com?token=hf_pk_test123',
+      'https://img.hydrafetch.com/logo/stripe.com?token=hf_pk_test123',
     );
   });
 
@@ -31,12 +31,12 @@ describe('logoUrl', () => {
   });
 
   it('normalises a full URL down to a domain', () => {
-    expect(logoUrl('https://www.stripe.com/pricing', KEY)).toContain('/v1/web/logo/stripe.com?');
+    expect(logoUrl('https://www.stripe.com/pricing', KEY)).toContain('/logo/stripe.com?');
   });
 
   it('honours a custom base URL without doubling the slash', () => {
     expect(logoUrl('stripe.com', KEY, { baseUrl: 'https://api.example.test/' })).toContain(
-      'https://api.example.test/v1/web/logo/stripe.com?',
+      'https://api.example.test/logo/stripe.com?',
     );
   });
 });

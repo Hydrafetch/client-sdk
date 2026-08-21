@@ -24,7 +24,7 @@ export interface ImgProps {
   referrerPolicy: 'strict-origin-when-cross-origin';
 }
 
-const DEFAULT_BASE_URL = 'https://api.hydrafetch.com';
+const DEFAULT_BASE_URL = 'https://img.hydrafetch.com';
 
 export function toDomain(input: string): string {
   return input
@@ -47,7 +47,7 @@ export function logoUrl(
   if (size) query.push(`size=${size}`);
   if (fallback) query.push(`fallback=${fallback}`);
 
-  return `${baseUrl.replace(/\/+$/, '')}/v1/web/logo/${encodeURIComponent(toDomain(domain))}?${query.join('&')}`;
+  return `${baseUrl.replace(/\/+$/, '')}/logo/${encodeURIComponent(toDomain(domain))}?${query.join('&')}`;
 }
 
 export function createLogoClient(publishableKey: string, clientOptions: LogoClientOptions = {}) {

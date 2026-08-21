@@ -2,7 +2,9 @@
 
 Company logos in the browser, from a [Hydrafetch](https://hydrafetch.com) publishable key.
 
-**619 bytes gzipped. Zero dependencies. No network calls.**
+**Under 700 bytes gzipped. Zero dependencies. No network calls.**
+
+Logos bill against your plan's **logo pulls**, not credits.
 
 ```bash
 npm install @hydrafetch/client-sdk
@@ -24,11 +26,19 @@ Get a publishable key in your [dashboard](https://app.hydrafetch.com). Lock it t
 
 The logo endpoint **serves the image itself**, so there is nothing to fetch and nothing to await. This package builds a URL string and hands it to an `<img>` tag. That is the whole job.
 
+You do not need this package to use logos. The URL is short enough to write by hand:
+
 ```
-https://api.hydrafetch.com/v1/web/logo/stripe.com?token=hf_pk_...&theme=dark&size=64
+https://img.hydrafetch.com/logo/stripe.com?token=hf_pk_...&theme=dark&size=64
 ```
 
+What the package adds over writing that string yourself: it normalises whatever a user pasted into a bare domain, builds a retina `srcSet`, and refuses to accept a secret key.
+
 The browser sets `Origin` and `Referer` on the image request, which is how the domain lock on your key is enforced. Nothing else is required of you.
+
+## Logo pulls, not credits
+
+Logos are metered against `logoPullsPerCycle` on your plan, never against credits. Rendering a logo on every page view does not eat the balance you use for scraping.
 
 ## Safe to ship to a browser
 
@@ -67,7 +77,7 @@ Returns props ready to spread onto an image, including a retina `srcSet` when yo
 
 ```ts
 {
-  src: 'https://api.hydrafetch.com/v1/web/logo/stripe.com?token=…&size=32',
+  src: 'https://img.hydrafetch.com/logo/stripe.com?token=…&size=32',
   srcSet: '…size=32 1x, …size=64 2x',
   alt: 'stripe.com logo',
   width: 32,
