@@ -1,6 +1,6 @@
 {
   "name": "@hydrafetch/client-sdk",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Browser-safe logo URLs from a Hydrafetch publishable key. Zero dependencies, under a kilobyte.",
   "keywords": [
     "hydrafetch",
