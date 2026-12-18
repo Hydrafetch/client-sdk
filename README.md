@@ -123,7 +123,7 @@ This package covers logo URLs only. For a company's full brand record, or any ot
 
 ## Links
 
-- [Documentation](https://docs.hydrafetch.com)
+- [Documentation](https://hydrafetch.com/docs)
 - [OpenAPI specification](https://api.hydrafetch.com/openapi.json)
 
 ## License
